@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+
+        .form-container {
+            max-width: 450px;
+            background: #ffffff;
+            padding: 20px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .fee-info {
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        .char-counter {
+            font-size: 13px;
+            color: #666;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .image-container {
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .event-img {
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: width 0.3s ease;
+        }
+
+        .confirmation-message {
+            margin-top: 15px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Event Feedback Form</h2>
+
+    <div class="form-container">
+        <form id="feedbackForm" onsubmit="event.preventDefault();">
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="text" id="phone" onblur="validatePhone(this)" placeholder="Enter phone number">
+                <span id="phoneError" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="eventSelect">Select Event:</label>
+                <select id="eventSelect" onchange="showFee(this)">
+                    <option value="" disabled selected>Select an Event</option>
+                    <option value="Music Festival">Music Festival</option>
+                    <option value="Marathon">Marathon</option>
+                    <option value="Art Exhibition">Art Exhibition</option>
+                </select>
+                <div id="feeDisplay" class="fee-info"></div>
+            </div>
+
+            <div class="form-group image-container">
+                <label>Double-click the image to enlarge/shrink:</label>
+                <img id="eventImage" class="event-img" src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&auto=format&fit=crop&q=80" ondblclick="enlargeImage(this)" alt="Event Image" title="Double click me!">
+            </div>
+
+            <div class="form-group">
+                <label for="feedback">Your Feedback:</label>
+                <textarea id="feedback" onkeyup="countChars(this)" placeholder="Write your feedback here..."></textarea>
+                <span id="charCount" class="char-counter">Characters: 0</span>
+            </div>
+
+            <button type="button" onclick="showConfirmation()">Submit Feedback</button>
+
+            <div id="confirmationMessage" class="confirmation-message"></div>
+        </form>
+    </div>
+
+    <script>
+        function validatePhone(input) {
+            const errorSpan = document.getElementById('phoneError');
+            const regex = /^[0-9]+$/;
+            if (input.value !== "" && !regex.test(input.value)) {
+                errorSpan.textContent = "Please enter numbers only.";
+                errorSpan.style.display = "block";
+            } else {
+                errorSpan.style.display = "none";
+            }
+        }
+
+        function showFee(select) {
+            const feeDisplay = document.getElementById('feeDisplay');
+            const fees = {
+                "Music Festival": "Fee: $50",
+                "Marathon": "Fee: $25",
+                "Art Exhibition": "Fee: $15"
+            };
+            feeDisplay.textContent = fees[select.value] || "";
+        }
+
+        function enlargeImage(img) {
+            if (img.style.width === "200px" || img.style.width === "") {
+                img.style.width = "100%";
+            } else {
+                img.style.width = "200px";
+            }
+        }
+
+        function countChars(textarea) {
+            const charCount = document.getElementById('charCount');
+            charCount.textContent = `Characters: ${textarea.value.length}`;
+        }
+
+        function showConfirmation() {
+            const confirmation = document.getElementById('confirmationMessage');
+            confirmation.textContent = "Thank you! Your feedback has been submitted successfully.";
+        }
+    </script>
+
+</body>
+</html>

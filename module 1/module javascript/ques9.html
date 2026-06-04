@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommuniLink - Async Fetch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0b0f19;
+            background-image: radial-gradient(circle at top, #1e1b4b 0%, #0b0f19 100%);
+            background-attachment: fixed;
+            color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+        }
+
+        .btn-panel {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: #6366f1;
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background: #4f46e5;
+        }
+
+        .action-btn.alt {
+            background: #a855f7;
+        }
+
+        .action-btn.alt:hover {
+            background: #9333ea;
+        }
+
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #10b981;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .list-item {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            background-color: #007BFF;
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            background-color: #0069d9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h2 style="color: #6366f1; border-bottom: 2px solid rgba(99, 102, 241, 0.2); padding-bottom: 10px; margin-bottom: 20px;">
+                Remote Asynchronous Fetch
+            </h2>
+            <p>Select a method to fetch event list records from the mock server endpoint:</p>
+
+            <div class="btn-panel">
+                <button class="action-btn" onclick="loadWithPromises()">Load with Promises (.then)</button>
+                <button class="action-btn alt" onclick="loadWithAsyncAwait()">Load with Async/Await</button>
+            </div>
+
+            <div id="loadingSpinner" class="spinner"></div>
+
+            <div id="resultBox" class="list-container"></div>
+
+            <div style="margin-top: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                <a href="ques8.html" class="nav-btn" style="background: #374151;">&larr; Back</a>
+                <a href="ques10.html" class="nav-btn">ES6 Features &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSpinner(show) {
+            const spinner = document.getElementById("loadingSpinner");
+            spinner.style.display = show ? "block" : "none";
+        }
+
+        function displayData(data) {
+            const container = document.getElementById("resultBox");
+            container.innerHTML = "";
+            data.forEach(function(item) {
+                const el = document.createElement("div");
+                el.className = "list-item";
+                el.innerHTML = `
+                    <span style="color: #ffffff; font-weight: 600;">${item.name}</span>
+                    <span style="font-size: 12px; color: #10b981;">${item.category}</span>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        function loadWithPromises() {
+            toggleSpinner(true);
+            document.getElementById("resultBox").innerHTML = "";
+
+            setTimeout(function() {
+                fetch("events.json")
+                    .then(function(response) {
+                        return response.json();
+                    })
+                    .then(function(data) {
+                        toggleSpinner(false);
+                        displayData(data);
+                    })
+                    .catch(function(error) {
+                        toggleSpinner(false);
+                        alert("Error loading events: " + error.message);
+                    });
+            }, 800);
+        }
+
+        async function loadWithAsyncAwait() {
+            toggleSpinner(true);
+            document.getElementById("resultBox").innerHTML = "";
+
+            try {
+                await new Promise(resolve => setTimeout(resolve, 800));
+                const response = await fetch("events.json");
+                const data = await response.json();
+                toggleSpinner(false);
+                displayData(data);
+            } catch (error) {
+                toggleSpinner(false);
+                alert("Error loading events: " + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

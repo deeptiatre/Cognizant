@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geolocation - Event Mapping</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            max-width: 400px;
+            background: #ffffff;
+            padding: 20px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result, #error {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: none;
+        }
+
+        #result {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        #error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Q9 - Geolocation for Event Mapping</h2>
+
+    <div class="container">
+        <button onclick="getLocation()">Find Nearby Events</button>
+
+        <div id="result"></div>
+        <div id="error"></div>
+    </div>
+
+    <script>
+        const resultDiv = document.getElementById('result');
+        const errorDiv = document.getElementById('error');
+
+        function getLocation() {
+            resultDiv.style.display = "none";
+            errorDiv.style.display = "none";
+
+            if (navigator.geolocation) {
+                const options = {
+                    enableHighAccuracy: true,
+                    timeout: 5000,
+                    maximumAge: 0
+                };
+
+                navigator.geolocation.getCurrentPosition(showPosition, showError, options);
+            } else {
+                showError({ code: 0, message: "Geolocation is not supported by this browser." });
+            }
+        }
+
+        function showPosition(position) {
+            resultDiv.innerHTML = `Latitude: ${position.coords.latitude}<br>Longitude: ${position.coords.longitude}`;
+            resultDiv.style.display = "block";
+        }
+
+        function showError(error) {
+            let msg = "";
+            switch (error.code) {
+                case 1:
+                    msg = "Access denied: Please grant location permission.";
+                    break;
+                case 2:
+                    msg = "Position unavailable: Could not determine location.";
+                    break;
+                case 3:
+                    msg = "Request timed out: Location request timed out.";
+                    break;
+                default:
+                    msg = error.message || "An unknown error occurred.";
+                    break;
+            }
+            errorDiv.textContent = msg;
+            errorDiv.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

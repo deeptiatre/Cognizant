@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommuniLink - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #0b0f19;
+            background-image: radial-gradient(circle at top, #1e1b4b 0%, #0b0f19 100%);
+            background-attachment: fixed;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .feature-card h3 {
+            color: #6366f1;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="mainHeader">
+        <h1 style="color: #6366f1;">CommuniLink</h1>
+        <p>Local Community Event Portal</p>
+    </header>
+
+    <div class="container">
+        <div class="eventCard">
+            <h2 style="color: #ef4444; font-weight: 800; border-bottom: 2px solid rgba(239, 68, 68, 0.2); padding-bottom: 10px; margin-bottom: 20px;">
+                Connecting Neighbors, Creating Events
+            </h2>
+            <p>Welcome to CommuniLink, the official hub for Greenfield community programs, workshops, and local development drives. Discover events happening around you and connect with your neighborhood.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Local Programs</h3>
+                    <p>Register for environmental cleanups, cultural shows, and active city council workshops hosted directly in local community centers.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Community News</h3>
+                    <p>Read the latest neighborhood newsletters, town developments, and council project updates directly through our columns.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Event Schedules</h3>
+                    <p>Stay updated on upcoming town hall schedules, library art programs, and registry guidelines using our live tables.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <a href="ques2.html" class="cta-button">Go to Events Portal</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

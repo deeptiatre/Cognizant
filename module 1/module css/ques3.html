@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommuniLink - Directory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0b0f19;
+            background-image: radial-gradient(circle at top, #1e1b4b 0%, #0b0f19 100%);
+            background-attachment: fixed;
+            color: #e5e7eb;
+            padding-bottom: 50px;
+        }
+
+        h2 {
+            color: #34d399;
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        #mainHeader {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 4px solid #34d399;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            margin-bottom: 40px;
+        }
+
+        #mainHeader h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .eventCard {
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .eventCard:hover {
+            transform: translateY(-4px);
+            border-color: rgba(52, 211, 153, 0.4);
+        }
+
+        h3, p {
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.7;
+            color: #d1d5db;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #a5b4fc;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        p {
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            background: #6366f1;
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: #4f46e5;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <header id="mainHeader">
+        <h1>CommuniLink</h1>
+        <p>Active Event Registry</p>
+    </header>
+
+    <div class="eventCard">
+        <h2>Local Development Programs</h2>
+        
+        <p>Explore programs running this season. All events are open to local residents and offer opportunities to contribute to neighborhood sustainability and art programs.</p>
+        
+        <h3>Eco-Green Campaign</h3>
+        <p>A collaborative street tree plantation and civic landscaping program organized by volunteers to increase green cover across commercial sectors.</p>
+        
+        <h3>Youth Creative Art Hour</h3>
+        <p>A weekly Saturday seminar at the Civic Library designed to introduce young students to watercolor painting, clay molding, and sculpture.</p>
+        
+        <h3>Town Planning Discussion</h3>
+        <p>An open meeting with the city council representatives to share proposals regarding bike paths, park benches, and recreational playground areas.</p>
+
+        <div style="margin-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+            <a href="ques2.html" class="nav-btn" style="background: #374151; box-shadow: none;">&larr; Back</a>
+            <a href="ques4.html" class="nav-btn">Branding Style &rarr;</a>
+        </div>
+    </div>
+
+</body>
+</html>

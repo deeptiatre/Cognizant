@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommuniLink - Registration Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0b0f19;
+            background-image: radial-gradient(circle at top, #1e1b4b 0%, #0b0f19 100%);
+            background-attachment: fixed;
+            color: #e5e7eb;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .eventCard {
+            margin: 30px auto; 
+            padding: 30px; 
+            border: 2px solid rgba(99, 102, 241, 0.4); 
+            border-radius: 16px;
+            background: rgba(30, 41, 59, 0.55);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(12px);
+            max-width: 800px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #a5b4fc;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            transition: border-color 0.2s ease;
+            outline: none; 
+        }
+
+        .form-input:focus {
+            border-color: #10b981;
+            outline: 3px solid rgba(16, 185, 129, 0.35); 
+            outline-offset: 1px; 
+        }
+
+        .layout-playground {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .box-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 25px 0;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 120px;
+            align-items: center;
+        }
+
+        .test-box {
+            width: 100px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 8px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .box-1 { background-color: #6366f1; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.4); }
+        .box-2 { background-color: #ec4899; box-shadow: 0 4px 10px rgba(236, 72, 153, 0.4); }
+        .box-3 { background-color: #10b981; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4); }
+
+        .hidden-visibility {
+            visibility: hidden;
+        }
+
+        .none-display {
+            display: none;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .ctrl-btn.active {
+            background: #6366f1;
+            border-color: #4f46e5;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            background: #6366f1;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="eventCard">
+            <h2 style="color: #6366f1; border-bottom: 2px solid rgba(99, 102, 241, 0.2); padding-bottom: 10px; margin-bottom: 25px; font-size: 24px; font-weight: 700;">
+                Event Volunteer Enrollment
+            </h2>
+            <p style="color: #9ca3af; margin-bottom: 25px;">
+                Please input your contact information to register as a local campaign driver. Focused inputs will be marked with a clean emerald outline indicator.
+            </p>
+
+            <form onsubmit="event.preventDefault(); alert('Success!');">
+                <div class="input-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="form-input" placeholder="e.g. Eleanor Vance">
+                </div>
+                <div class="input-group">
+                    <label for="emailAddr">Email Address</label>
+                    <input type="email" id="emailAddr" class="form-input" placeholder="e.g. eleanor@communilink.org">
+                </div>
+            </form>
+
+            <h3 style="color: #ffffff; font-size: 18px; margin-top: 35px; margin-bottom: 10px;">
+                Layout View Controls
+            </h3>
+            <p style="color: #9ca3af; font-size: 14px;">
+                Click options below to toggle mock rendering spacing behaviors of layout columns:
+            </p>
+
+            <div class="layout-playground">
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    <button id="btnReset" class="ctrl-btn active" onclick="setBoxState('normal')">Default Flow</button>
+                    <button id="btnHidden" class="ctrl-btn" onclick="setBoxState('hidden')">Hidden Flow</button>
+                    <button id="btnNone" class="ctrl-btn" onclick="setBoxState('none')">Collapsed Flow</button>
+                </div>
+
+                <div class="box-container">
+                    <div class="test-box box-1">Section 1</div>
+                    <div id="targetBox" class="test-box box-2">Section 2</div>
+                    <div class="test-box box-3">Section 3</div>
+                </div>
+
+                <p id="explainText" style="font-size: 13px; color: #a5b4fc; text-align: center; margin: 0; min-height: 40px;">
+                    All sections are displayed in sequence.
+                </p>
+            </div>
+
+            <div style="margin-top: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                <a href="ques7.html" class="nav-btn" style="background: #374151; box-shadow: none;">&larr; Back</a>
+                <a href="ques9.html" class="nav-btn">Newspaper Column &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setBoxState(state) {
+            const target = document.getElementById('targetBox');
+            const explanation = document.getElementById('explainText');
+            
+            document.querySelectorAll('.ctrl-btn').forEach(btn => btn.classList.remove('active'));
+            target.classList.remove('hidden-visibility', 'none-display');
+
+            if (state === 'normal') {
+                document.getElementById('btnReset').classList.add('active');
+                explanation.innerHTML = "All sections are fully visible. Section 2 occupies its slot.";
+            } else if (state === 'hidden') {
+                document.getElementById('btnHidden').classList.add('active');
+                target.classList.add('hidden-visibility');
+                explanation.innerHTML = "Section 2 is hidden but still occupies its layout slot.";
+            } else if (state === 'none') {
+                document.getElementById('btnNone').classList.add('active');
+                target.classList.add('none-display');
+                explanation.innerHTML = "Section 2 is removed. Space collapses entirely.";
+            }
+        }
+    </script>
+</body>
+</html>

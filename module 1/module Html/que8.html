@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Preferences</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            max-width: 400px;
+            background: #ffffff;
+            padding: 20px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #bd2130;
+        }
+
+        #status {
+            margin-top: 15px;
+            font-weight: bold;
+            color: green;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Q8 - Saving User Preferences</h2>
+
+    <div class="container">
+        <div class="form-group">
+            <label for="eventSelect">Select Preferred Event Type:</label>
+            <select id="eventSelect" onchange="savePreference(this.value)">
+                <option value="" disabled selected>Select an Event</option>
+                <option value="Music Festival">Music Festival</option>
+                <option value="Marathon">Marathon</option>
+                <option value="Art Exhibition">Art Exhibition</option>
+            </select>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-danger" onclick="clearPreferences()">Clear Preferences</button>
+        </div>
+
+        <div id="status"></div>
+    </div>
+
+    <script>
+        const dropdown = document.getElementById('eventSelect');
+        const statusDiv = document.getElementById('status');
+
+        window.onload = function() {
+            const saved = localStorage.getItem('eventType');
+            if (saved) {
+                dropdown.value = saved;
+                showStatus(`Loaded saved preference: "${saved}"`);
+            }
+        };
+
+        function savePreference(value) {
+            localStorage.setItem('eventType', value);
+            showStatus(`Saved preference: "${value}"`);
+        }
+
+        function clearPreferences() {
+            localStorage.clear();
+            sessionStorage.clear();
+            dropdown.selectedIndex = 0;
+            showStatus("Preferences cleared successfully.");
+        }
+
+        function showStatus(msg) {
+            statusDiv.textContent = msg;
+            statusDiv.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

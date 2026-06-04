@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommuniLink - jQuery & Frameworks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0b0f19;
+            background-image: radial-gradient(circle at top, #1e1b4b 0%, #0b0f19 100%);
+            background-attachment: fixed;
+            color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+        }
+
+        .demo-panel {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .btn-jquery {
+            background: #10b981;
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-jquery:hover {
+            background: #059669;
+        }
+
+        .framework-benefits {
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 4px solid #6366f1;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            background-color: #007BFF;
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            background-color: #0069d9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h2 style="color: #6366f1; border-bottom: 2px solid rgba(99, 102, 241, 0.2); padding-bottom: 10px; margin-bottom: 20px;">
+                Interface Visual Effects
+            </h2>
+            <p>Toggle event cards using jQuery click listeners and fade animations:</p>
+
+            <div class="demo-panel">
+                <div id="targetCard" style="background: rgba(0, 0, 0, 0.2); padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.05);">
+                    <h3 style="color: #ffffff; font-size: 16px;">Green Canopy Planting</h3>
+                    <p style="color: #9ca3af; font-size: 14px; margin-top: 5px;">Active Eco Category Program</p>
+                </div>
+                
+                <button id="registerBtn" class="btn-jquery">Register</button>
+            </div>
+
+            <div class="framework-benefits">
+                <h3 style="color: #6366f1; font-size: 16px; margin-bottom: 10px;">Primary Benefit of React or Vue</h3>
+                <p style="font-size: 14px; line-height: 1.6; color: #d1d5db;">
+                    Moving to frameworks like React or Vue introduces **declarative, component-based architectures with state synchronization**. Instead of manually accessing DOM nodes and binding query listeners, the UI updates automatically when state variables change. This minimizes bugs, supports modular testing, and makes complex dashboards infinitely easier to scale.
+                </p>
+            </div>
+
+            <div style="margin-top: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                <a href="ques13.html" class="nav-btn" style="background: #374151;">&larr; Back</a>
+                <a href="ques1.html" class="nav-btn" style="background: #10b981;">Return to Start &larr;</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $('#registerBtn').click(function() {
+            const card = $('#targetCard');
+            card.fadeOut('slow', function() {
+                card.html(`
+                    <h3 style="color: #10b981; font-size: 16px;">Registration Confirmed!</h3>
+                    <p style="color: #9ca3af; font-size: 14px; margin-top: 5px;">You have successfully joined this campaign roster.</p>
+                `);
+                card.fadeIn('slow');
+            });
+        });
+    </script>
+</body>
+</html>

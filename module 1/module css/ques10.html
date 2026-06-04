@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommuniLink - Directory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0b0f19;
+            background-image: radial-gradient(circle at top, #1e1b4b 0%, #0b0f19 100%);
+            background-attachment: fixed;
+            color: #e5e7eb;
+            min-height: 100vh;
+            padding-bottom: 5vh; 
+        }
+
+        .container {
+            width: 90%; 
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .resp-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 15px 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .resp-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #10b981;
+            letter-spacing: -0.5px;
+        }
+
+        .resp-nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .resp-nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s ease;
+        }
+
+        .resp-nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .portal-headline {
+            font-size: 5vw; 
+            max-font-size: 48px; 
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .responsive-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .responsive-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.35);
+        }
+
+        .event-illustration {
+            width: 100%; 
+            height: 150px; 
+            background-color: rgba(15, 23, 42, 0.5);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .event-illustration svg {
+            max-width: 80px;
+            height: auto;
+            fill: #6366f1;
+            transition: transform 0.3s ease;
+        }
+
+        .responsive-card:hover .event-illustration svg {
+            transform: scale(1.1);
+        }
+
+        .responsive-card h3 {
+            font-size: 1.3rem;
+            color: #ffffff;
+        }
+
+        .responsive-card p {
+            font-size: 15px;
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            background: #6366f1;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+            text-align: center;
+        }
+
+        .nav-btn:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        @media screen and (max-width: 768px) {
+            .resp-navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .resp-nav-links {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                gap: 12px;
+            }
+
+            .resp-nav-links li {
+                width: 100%;
+            }
+
+            .resp-nav-links a {
+                display: block;
+                padding: 8px;
+                background: rgba(255, 255, 255, 0.03);
+                border-radius: 8px;
+            }
+
+            .event-illustration {
+                height: 110px;
+            }
+
+            .portal-headline {
+                font-size: 8vw; 
+            }
+
+            .responsive-card h3 {
+                font-size: 1.15rem;
+            }
+
+            .responsive-card p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav class="resp-navbar">
+            <div class="resp-logo">CommuniLink</div>
+            <ul class="resp-nav-links">
+                <li><a href="ques1.html">Home</a></li>
+                <li><a href="ques4.html">Branding</a></li>
+                <li><a href="ques7.html">Schedules</a></li>
+                <li><a href="ques9.html">Bulletin</a></li>
+            </ul>
+        </nav>
+
+        <h1 class="portal-headline">Local Events Directory</h1>
+        <p style="text-align: center; color: #a5b4fc; font-size: 15px; margin-bottom: 40px;">
+            Responsive community portal grid displaying active projects.
+        </p>
+
+        <div class="event-grid">
+            <div class="responsive-card">
+                <div class="event-illustration">
+                    <svg viewBox="0 0 24 24" style="fill: #10b981;">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </div>
+                <h3>Ecology cleanup</h3>
+                <p>Help preserve the local forest reserves and stream cleanups this Saturday morning. Free lunch kits provided to all attending volunteers.</p>
+                <a href="#" class="nav-btn" style="background: #10b981;">Join Ecology Team</a>
+            </div>
+
+            <div class="responsive-card">
+                <div class="event-illustration">
+                    <svg viewBox="0 0 24 24" style="fill: #a855f7;">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                </div>
+                <h3>Acoustic Night</h3>
+                <p>Relax and listen to Greenfield's brightest emerging singer-songwriters in an open-air park setting. Cozy blankets and hot drinks will be served.</p>
+                <a href="#" class="nav-btn" style="background: #a855f7;">Get Free Tickets</a>
+            </div>
+
+            <div class="responsive-card">
+                <div class="event-illustration">
+                    <svg viewBox="0 0 24 24" style="fill: #f59e0b;">
+                        <path d="M12 11.55C9.64 9.35 6.48 8 3 8v11c3.48 0 6.64 1.35 9 3.55 2.36-2.2 5.52-3.55 9-3.55V8c-3.48 0-6.64 1.35-9 3.55zM12 8c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z"/>
+                    </svg>
+                </div>
+                <h3>Creative Seminars</h3>
+                <p>Learn new skills in design, coding, or entrepreneurship from experienced industry leaders during our civic education library seminar.</p>
+                <a href="#" class="nav-btn" style="background: #f59e0b;">Register Now</a>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+            <a href="ques9.html" class="nav-btn" style="background: #374151; box-shadow: none;">&larr; Back</a>
+            <a href="ques11.html" class="nav-btn">System Simulator &rarr;</a>
+        </div>
+    </div>
+
+</body>
+</html>

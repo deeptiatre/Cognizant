@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommuniLink - Links & Lists</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0b0f19;
+            background-image: radial-gradient(circle at top, #1e1b4b 0%, #0b0f19 100%);
+            background-attachment: fixed;
+            color: #e5e7eb;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+        }
+
+        .portal-nav {
+            list-style-type: none; 
+            padding: 0;
+            margin: 0 0 30px 0;
+            display: flex;
+            justify-content: space-around;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .portal-nav li {
+            margin: 0 10px; 
+        }
+
+        .portal-nav a:link, .demo-link:link {
+            color: #38bdf8; 
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .portal-nav a:visited, .demo-link:visited {
+            color: #a78bfa; 
+        }
+
+        .portal-nav a:hover, .demo-link:hover {
+            color: #34d399; 
+            text-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+        }
+
+        .portal-nav a:active, .demo-link:active {
+            color: #fb7185; 
+            transform: scale(0.95);
+        }
+
+        .custom-event-list {
+            list-style-type: square; 
+            list-style-position: inside; 
+            margin: 20px 0;
+            padding-left: 0;
+        }
+
+        .custom-event-list li {
+            margin-bottom: 12px; 
+            padding: 8px 12px; 
+            background: rgba(15, 23, 42, 0.3);
+            border-radius: 6px;
+            border-left: 3px solid #6366f1;
+            transition: background 0.2s ease;
+        }
+
+        .custom-event-list li:hover {
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .nav-btn {
+            display: inline-block;
+            background: #6366f1;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <ul class="portal-nav">
+            <li><a href="ques1.html">Home</a></li>
+            <li><a href="ques2.html">Dashboard</a></li>
+            <li><a href="ques3.html">Directory</a></li>
+            <li><a href="ques4.html">Identity</a></li>
+            <li><a href="ques5.html">Bulletin</a></li>
+        </ul>
+
+        <div class="card">
+            <h2 style="color: #6366f1; border-bottom: 2px solid rgba(99, 102, 241, 0.2); padding-bottom: 10px; margin-bottom: 20px; font-size: 24px; font-weight: 700;">
+                Upcoming Volunteer Activities
+            </h2>
+            <p style="color: #9ca3af; margin-bottom: 20px;">
+                Review the scheduled neighborhood tasks below. Click on the corresponding links to get detailed street-level directions and event coordinators.
+            </p>
+
+            <ul class="custom-event-list">
+                <li>Register for the Greenfield Eco-Drive 2026</li>
+                <li>Attend the Town Hall meeting (Saturday at 3:00 PM)</li>
+                <li>Art Workshop for Kids at Civic Library</li>
+                <li>Weekly Farmer's Market opening hours</li>
+            </ul>
+
+            <h3 style="color: #ffffff; font-size: 18px; margin-top: 25px; margin-bottom: 15px;">Useful Civic Resources</h3>
+            <div style="display: flex; gap: 30px; margin-bottom: 20px;">
+                <a href="#resources" class="demo-link">Download Map Guide</a>
+                <a href="ques6.html" class="demo-link">Local Bylaws Directory</a>
+            </div>
+
+            <div style="margin-top: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                <a href="ques5.html" class="nav-btn" style="background: #374151; box-shadow: none;">&larr; Back</a>
+                <a href="ques7.html" class="nav-btn">Event Dashboard &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommuniLink - News Column</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #0b0f19;
+            background-image: radial-gradient(circle at top, #1e1b4b 0%, #0b0f19 100%);
+            background-attachment: fixed;
+            color: #e5e7eb;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+        }
+
+        .news-article-section {
+            column-count: 2; 
+            column-gap: 30px; 
+            column-rule: 1px solid gray; 
+            text-align: justify;
+            margin: 30px 0;
+        }
+
+        .news-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            column-span: all; 
+            text-align: center;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .news-meta {
+            column-span: all;
+            text-align: center;
+            font-size: 13px;
+            color: #10b981;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .news-paragraph {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #d1d5db;
+            margin-bottom: 15px;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            background: #6366f1;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <div class="news-article-section">
+                <h1 class="news-heading">The Civic Center Revival Project</h1>
+                <div class="news-meta">Special Bulletin &bull; Greenfield Weekly</div>
+                
+                <p class="news-paragraph" style="font-weight: 600; color: #ffffff;">
+                    The historical Greenfield Civic Center, which has remained closed for major structural repairs and layout adjustments since the middle of last year, is officially set to open its doors next month.
+                </p>
+                
+                <p class="news-paragraph">
+                    Local planners have spent months upgrading the interior spacing. They have built an interactive civic gallery, modernized three community activity halls, and added fully updated digital resource corners for visitors of all age groups.
+                </p>
+                
+                <p class="news-paragraph">
+                    Funding for the revival was raised through a joint partnership. Over 40% of the project's costs were directly backed by citizens during our annual municipal crowdfunding gala, demonstrating the community's strong interest.
+                </p>
+
+                <p class="news-paragraph">
+                    "This center is the heart of Greenfield's cultural life," noted District Director Marcus Avery. "By integrating modern reading centers and modular co-working spaces, we are giving this historic site a practical purpose."
+                </p>
+                
+                <p class="news-paragraph">
+                    A grand opening celebration has been scheduled for Saturday, June 14, starting at 10:00 AM. It will feature open-house art exhibitions, organic catering by local bakeries, and free acoustic music workshops in the central courtyard.
+                </p>
+            </div>
+
+            <div style="margin-top: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                <a href="ques8.html" class="nav-btn" style="background: #374151; box-shadow: none;">&larr; Back</a>
+                <a href="ques10.html" class="nav-btn">Responsive Layout &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
